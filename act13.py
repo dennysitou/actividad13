@@ -73,3 +73,54 @@ def consultar_estudiante():
             print("\nNo tiene cursos registrados")
     except Exception as e:
         print("Error inesperado: ", e)
+
+
+def calcular_promedio():
+    print("\n--- Calcular Promedio ---")
+
+    try:
+        id_est = input("ID del estudiante: ")
+        if id_est not in estudiantes:
+            print("Error! Estudiante no encontrado")
+            return
+
+        cursos = estudiantes[id_est]['cursos']
+        if not cursos:
+            print("El estudiante no tiene cursos registrados")
+            return
+
+        suma = sum(cursos.values())
+        promedio = suma / len(cursos)
+        print(f"Promedio: {promedio}")
+    except ZeroDivisionError:
+        print("Error: División por cero - El estudiante no tiene cursos registrados")
+    except Exception as e:
+        print("Error inesperado: ", e)
+
+
+def verificar_aprobacion():
+    print("\n--- Verificar aprobacion ---")
+
+    try:
+        id_est = input("ID del estudiante: ")
+        if id_est not in estudiantes:
+            print("Error! Estudiante no encontrado")
+            return
+
+        cursos = estudiantes[id_est]['cursos']
+        if not cursos:
+            print("El estudiante no tiene cursos registrados")
+            return
+
+        aprobado = True
+        for nota in cursos.values():
+            if nota < 61:
+                aprobado = False
+                break
+
+        if aprobado:
+            print("Aprueba todos los cursos")
+        else:
+            print(" NO aprueba todos los cursos")
+    except Exception as e:
+        print("Error inesperado: ", e)
