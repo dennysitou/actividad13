@@ -147,3 +147,31 @@ def mostrar_todos():
                 print("No tiene cursos registrados")
     except Exception as e:
         print("Error inesperado: ", e)
+
+
+while True:
+    try:
+        mostrar_menu()
+        opcion = input("Seleccione una opción: ")
+
+        match opcion:
+            case "1":
+                agregar_estudiante()
+            case "2":
+                agregar_curso()
+            case "3":
+                consultar_estudiante()
+            case "4":
+                calcular_promedio()
+            case "5":
+                verificar_aprobacion()
+            case "6":
+                mostrar_todos()
+            case "7":
+                print("Saliendo...")
+                break
+            case _:
+                print("Opcion no valida, intente nuevamente")
+
+    except Exception as e:
+        print("Error inesperado: ", e)
