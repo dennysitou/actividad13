@@ -50,3 +50,26 @@ def agregar_curso():
 
     estudiantes[id_est]['cursos'][curso] = nota
     print(f"Curso {curso} agregado a {estudiantes[id_est]['nombre']}")
+
+def consultar_estudiante():
+    print("\n--- Conslutar estudiante ---")
+
+    try:
+        id_est = input("ID del estudiante: ")
+        if id_est not in estudiantes:
+            print("Error! Estudiante no encontrado")
+            return
+
+        est = estudiantes[id_est]
+        print(f"\nID: {id_est}")
+        print(f"Nombre: {est['nombre']}")
+        print(f"Carrera: {est['carrera']}")
+
+        if est['cursos']:
+            print("\nCursos:")
+            for curso, nota in est['cursos'].items():
+                print(f"- {curso}: {nota}")
+        else:
+            print("\nNo tiene cursos registrados")
+    except Exception as e:
+        print("Error inesperado: ", e)
