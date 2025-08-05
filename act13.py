@@ -124,3 +124,26 @@ def verificar_aprobacion():
             print(" NO aprueba todos los cursos")
     except Exception as e:
         print("Error inesperado: ", e)
+
+
+def mostrar_todos():
+    print("\n--- Todos los estudiantes ---")
+
+    try:
+        if not estudiantes:
+            print("No hay estudiantes registrados")
+            return
+
+        for id_est, datos in estudiantes.items():
+            print(f"\nID: {id_est}")
+            print(f"Nombre: {datos['nombre']}")
+            print(f"Carrera: {datos['carrera']}")
+
+            if datos['cursos']:
+                print("Cursos:")
+                for curso, nota in datos['cursos'].items():
+                    print(f"- {curso}: {nota}")
+            else:
+                print("No tiene cursos registrados")
+    except Exception as e:
+        print("Error inesperado: ", e)
