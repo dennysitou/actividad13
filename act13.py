@@ -175,3 +175,4 @@ while True:
 
     except Exception as e:
         print("Error inesperado: ", e)
+
