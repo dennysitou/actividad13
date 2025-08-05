@@ -28,3 +28,25 @@ def agregar_estudiante():
         'cursos': {}
     }
     print(f"Estudiante {nombre} agregado correctamente!")
+
+def agregar_curso():
+    print("\n--- Agregar Curso ---")
+
+    id_est = input("ID del estudiante: ")
+    if id_est not in estudiantes:
+        print("Error! Estudiante no encontrado")
+        return
+
+    curso = input("Nombre del curso: ")
+
+    while True:
+        try:
+            nota = float(input("Nota (0-100): "))
+            if 0 <= nota <= 100:
+                break
+            print("La nota debe estar entre 0 y 100")
+        except:
+            print("Ingrese un numero valido")
+
+    estudiantes[id_est]['cursos'][curso] = nota
+    print(f"Curso {curso} agregado a {estudiantes[id_est]['nombre']}")
